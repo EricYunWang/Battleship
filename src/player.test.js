@@ -1,4 +1,3 @@
-import { Gameboard } from "./gameBoard.js";
 import { ComputerPlayer, Player } from "./player.js";
 
 test('player', () => {

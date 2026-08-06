@@ -1,2 +1,4 @@
 import "./styles.css";
-console.log("greeting");
+import { gameDrive } from "./gameDrive.js";
+
+gameDrive();

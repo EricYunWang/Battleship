@@ -1,0 +1,19 @@
+.game-container{
+    display: flex;
+    gap: 40px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(10, 40px);
+  grid-template-rows: repeat(10, 40px);
+  gap: 2px;
+  background-color: #ccc;
+}
+.cell {
+  background-color: #fff;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+.cell.ship { background-color: grey; }
+.cell.hit { background-color: red; }
+.cell.miss { background-color: blue; }
