@@ -6,6 +6,11 @@ export class Gameboard{
         this.ships = [];
         this.misses = [];
     }
+    reset(){
+        this.map = Array(10).fill(null).map(()=> Array(10).fill(null));
+        this.ships = [];
+        this.misses = [];
+    }
     placeShip(length, coord, orient){
         const newShip = new Ship(length);
         const [x, y] = coord;
