@@ -1,10 +1,10 @@
+import { playerAttack } from "./attackByPlayer.js";
 import { Ship } from "./ship.js";
+import { player, computer } from "./gameState.js";
 
 const enemyBoard = document.getElementById("enemy-grid");
 
-export function renderEnemy(enemy){
-    enemy.board.placeShip(2,[4,0], "v");
-    enemy.board.placeShip(5, [0,3], "v");
+export function renderEnemy(){
     enemyBoard.innerHTML = '';
     for(let i = 0; i < 10; i++){
         for(let j = 0; j < 10; j++){
@@ -12,9 +12,16 @@ export function renderEnemy(enemy){
             cell.classList.add("cell");
             cell.dataset.x = i;
             cell.dataset.y = j;
-            if(enemy.board.map[i][j] instanceof Ship){
+            if(computer.board.map[i][j] instanceof Ship){
                 cell.classList.add('ship');
             }
+            else if(computer.board.map[i][j] === 'h'){
+                cell.classList.add('hit');
+            }
+            else if(computer.board.map[i][j] === 'x'){
+                cell.classList.add('miss');
+            }
+            cell.addEventListener('click', playerAttack);
             enemyBoard.appendChild(cell);
         }
     }

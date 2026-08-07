@@ -37,10 +37,11 @@ export class Gameboard{
         if(this.map[x][y] === null){
             this.map[x][y] = "x";
             this.misses.push(coord);
-            return false;
+            return true;
         }
         else if(this.map[x][y] instanceof Ship){
             (this.map[x][y]).hit();
+            this.map[x][y] = "h";
             return true;
         }
         else return false;
