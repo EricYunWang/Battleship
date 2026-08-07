@@ -8,17 +8,20 @@ export function playerAttack(event){
     const x = cell.dataset.x;
     const y = cell.dataset.y;
     
-    player.attack(computer.board, [x,y]);
-    renderEnemy();
-    if(computer.board.allShipSunk()=== true){
-        alert("Game over, you won");
-        reset();
-        return;
+    if(player.attack(computer.board, [x,y]) === true){
+        renderEnemy();
+        if(computer.board.allShipSunk()=== true){
+            alert("Game over, you won");
+            reset();
+            return;
+        }
+        // setTimeout(() => {
+        //     console.log("enemy turn");
+        //     computerAttack(computer, player.board);
+        // }, 2000);
+        computerAttack(computer, player.board);
     }
-    // setTimeout(() => {
-    //     console.log("enemy turn");
-    //     computerAttack(computer, player.board);
-    // }, 2000);
-    computerAttack(computer, player.board);
+
+
     
 }

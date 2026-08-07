@@ -2,7 +2,7 @@ import { ComputerPlayer, Player } from "./player.js";
 import { Ship } from "./ship.js";
 import { renderPlayer } from "./renderPlayer.js";
 import { renderEnemy } from "./renderEnemy.js";
-import { placeComputerShips } from "./placeComputerShips.js";
+import { placeRandomShips } from "./placerRandomShips.js";
 import { placePlayerShips } from "./placePlayerShips.js";
 import { playerAttack } from "./attackByPlayer.js";
 import { computerAttack } from "./attackByComputer.js";
@@ -15,8 +15,9 @@ const playerBoard = document.getElementById("player-grid");
 export function gameDrive(){
     
 
-    placeComputerShips(computer);
-    placePlayerShips(player);
+    placeRandomShips(computer);
+    placeRandomShips(player);
+    //placePlayerShips(player);
 
     renderPlayer();
     renderEnemy();
