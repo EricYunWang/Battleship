@@ -1,10 +1,14 @@
 import { Ship } from "./ship.js";
-import { player, computer } from "./gameState.js";
+import { player } from "./gameState.js";
 
 const playerBoard = document.getElementById("player-grid");
+const status = document.getElementById("status");
 
 export function renderPlayer(){
+    status.innerHTML = '';
+    status.textContent = 'Your Turn';
     playerBoard.innerHTML = '';
+    
     for(let i = 0; i < 10; i++){
         for(let j = 0; j < 10; j++){
             const cell = document.createElement('div');
@@ -23,4 +27,5 @@ export function renderPlayer(){
             playerBoard.appendChild(cell);
         }
     }
+
 }

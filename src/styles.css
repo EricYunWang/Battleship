@@ -1,19 +1,62 @@
+body{
+    display: grid;
+}
+.title{
+    display: flex;
+    justify-content: space-around;
+    font-size: 40px;
+}
+.placeships{
+    margin-top: 50px;
+    display: flex;
+    justify-content: space-around;
+}
+
+button{
+    background-color: #f0f0f0;
+    color: #333333;
+    border: 1px solid #d0d0d0;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+button:hover {
+  background-color: #e0e0e0;
+}
 .game-container{
     display: flex;
-    gap: 40px;
+    justify-content: space-around;
 }
 .grid {
-  display: grid;
-  grid-template-columns: repeat(10, 40px);
-  grid-template-rows: repeat(10, 40px);
-  gap: 2px;
-  background-color: #ccc;
+    display: grid;
+    grid-template-columns: repeat(10, 40px);
+    grid-template-rows: repeat(10, 40px);
+    gap: 2px;
+    background-color: #ccc;
 }
 .cell {
-  background-color: #fff;
-  border: 1px solid #ddd;
-  cursor: pointer;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    cursor: pointer;
 }
-.cell.ship { background-color: grey; }
-.cell.hit { background-color: red; }
-.cell.miss { background-color: blue; }
+.cell.ship { 
+    background-color: grey; 
+}
+.cell.enemyship{
+    background-color: #fff;
+}
+.cell.hit { 
+    background-color: red; 
+}
+.cell.miss { 
+    background-color: blue; 
+}
+
+#status{
+    font-size: 30px;
+    display: flex;
+    justify-content: center;
+    width: 150px;
+}

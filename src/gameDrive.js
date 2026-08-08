@@ -1,11 +1,6 @@
-import { ComputerPlayer, Player } from "./player.js";
-import { Ship } from "./ship.js";
 import { renderPlayer } from "./renderPlayer.js";
 import { renderEnemy } from "./renderEnemy.js";
 import { placeRandomShips } from "./placerRandomShips.js";
-import { placePlayerShips } from "./placePlayerShips.js";
-import { playerAttack } from "./attackByPlayer.js";
-import { computerAttack } from "./attackByComputer.js";
 import { player, computer } from "./gameState.js";
 
 
@@ -21,5 +16,6 @@ export function gameDrive(){
 
     renderPlayer();
     renderEnemy();
-    console.log(player);
+
+
 }
